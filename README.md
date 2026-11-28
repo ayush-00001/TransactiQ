@@ -1,5 +1,7 @@
 # TransactiQ - AI-Powered Financial Management Platform
 
+**Live demo:** [https://transactiq-six.vercel.app](https://transactiq-six.vercel.app)
+
 TransactiQ is a modern, full-stack personal finance and expense management platform built with Next.js 15, Prisma, Tailwind CSS, Clerk, and Google Gemini AI. It empowers users to take control of their finances with intelligent receipt scanning, automated monthly budgeting, recurring transaction processing, and deep financial analytics.
 
 ![TransactiQ Platform](public/banner.jpeg)

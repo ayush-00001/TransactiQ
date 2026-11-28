@@ -3,8 +3,8 @@
 import { db } from "@/lib/prisma";
 import { subDays } from "date-fns";
 
-const ACCOUNT_ID = "account-id";
-const USER_ID = "user-id";
+const ACCOUNT_ID = "d9a1554f-be0f-41b3-9c91-18ce50315a44";
+const USER_ID = "3e4cf5e5-02c6-4e8c-ad97-d567048dc5f7";
 
 // Categories with their typical amount ranges
 const CATEGORIES = {

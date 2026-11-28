@@ -1,24 +1,16 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import Image from "next/image";
-import {
-  featuresData,
-  howItWorksData,
-  statsData,
-  testimonialsData,
-} from "@/data/landing";
 import HeroSection from "@/components/hero";
+import { statsData,featuresData,howItWorksData,testimonialsData } from "@/data/landing";
+import {Card,CardContent} from "@/components/ui/card"
+import Image from "next/image";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
-const LandingPage = () => {
-  return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <HeroSection />
 
-      {/* Stats Section */}
-      <section className="py-20 bg-blue-50">
+export default function Home() {
+return (
+    <div className="mt-40">
+        <HeroSection/>
+        <section className="py-20 bg-blue-50">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {statsData.map((stat, index) => (
@@ -32,7 +24,6 @@ const LandingPage = () => {
           </div>
         </div>
       </section>
-
       {/* Features Section */}
       <section id="features" className="py-20">
         <div className="container mx-auto px-4">
@@ -112,7 +103,7 @@ const LandingPage = () => {
           </h2>
           <p className="text-blue-100 mb-8 max-w-2xl mx-auto">
             Join thousands of users who are already managing their finances
-            smarter with TransactiQ
+            smarter with Welth
           </p>
           <Link href="/dashboard">
             <Button
@@ -125,7 +116,5 @@ const LandingPage = () => {
         </div>
       </section>
     </div>
-  );
-};
-
-export default LandingPage;
+)
+}

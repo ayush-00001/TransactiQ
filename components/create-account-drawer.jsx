@@ -1,86 +1,73 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
-import useFetch from "@/hooks/use-fetch";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+import React, { useEffect, useState } from 'react'
+import {zodResolver} from "@hookform/resolvers/zod";
 import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerClose,
-} from "@/components/ui/drawer";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { createAccount } from "@/actions/dashboard";
-import { accountSchema } from "@/app/lib/schema";
+    Drawer,
+    DrawerClose,
+    DrawerContent,
+    DrawerHeader,
+    DrawerTitle,
+    DrawerTrigger,
+  } from "@/components/ui/drawer";
+  import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+  } from "@/components/ui/select";
+import { useForm } from 'react-hook-form';
+import { accountSchema } from '@/app/lib/schema';
+import { Input } from './ui/input';
+import { Switch } from './ui/switch';
+import { Button } from './ui/button';
+import useFetch from '@/hooks/use-fetch';
+import { createAccount } from '@/actions/dashboard';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-export function CreateAccountDrawer({ children }) {
-  const [open, setOpen] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    setValue,
-    watch,
-    reset,
-  } = useForm({
-    resolver: zodResolver(accountSchema),
-    defaultValues: {
-      name: "",
-      type: "CURRENT",
-      balance: "",
-      isDefault: false,
-    },
-  });
+const CreateAccountDrawer = ({children}) => {
+    const [open,setOpen]=useState(false);
+   const {register,handleSubmit,formState:{errors},
+setValue,watch,reset
+}= useForm({
+        resolver:zodResolver(accountSchema),
+        defaultValues:{
+            name:"",
+            type:'SAVINGS',
+            balance:"",
+            isDefault:false,
+        }
+    })
+    const {data:newAccount,error,fn:createAccountFn,loading:createAccountLoading}=useFetch(createAccount);
+ 
+     useEffect(() => {
+       if(newAccount && !createAccountLoading){
+        toast.success("Account created successfully");
+         reset();
+         setOpen(false);
+       }
+     },[newAccount,createAccountLoading])
 
-  const {
-    loading: createAccountLoading,
-    fn: createAccountFn,
-    error,
-    data: newAccount,
-  } = useFetch(createAccount);
+     useEffect(() => {
+      if(error){
+        toast.error(error.message||"Failed to create account");
+      }
+     }, [error])
 
-  const onSubmit = async (data) => {
-    await createAccountFn(data);
-  };
-
-  useEffect(() => {
-    if (newAccount) {
-      toast.success("Account created successfully");
-      reset();
-      setOpen(false);
-    }
-  }, [newAccount, reset]);
-
-  useEffect(() => {
-    if (error) {
-      toast.error(error.message || "Failed to create account");
-    }
-  }, [error]);
-
+    const onSubmit = async (data) => {
+        await createAccountFn(data);
+      };
   return (
     <Drawer open={open} onOpenChange={setOpen}>
-      <DrawerTrigger asChild>{children}</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Create New Account</DrawerTitle>
-        </DrawerHeader>
-        <div className="px-4 pb-4">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <DrawerTrigger asChild>{children}</DrawerTrigger>
+    <DrawerContent>
+      <DrawerHeader>
+        <DrawerTitle>Create New Account</DrawerTitle>
+      </DrawerHeader>
+      <div className='px-4 pb-4'>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
               <label
                 htmlFor="name"
@@ -182,8 +169,11 @@ export function CreateAccountDrawer({ children }) {
               </Button>
             </div>
           </form>
-        </div>
-      </DrawerContent>
-    </Drawer>
-  );
+      </div>
+    </DrawerContent>
+  </Drawer>
+  
+  )
 }
+
+export default CreateAccountDrawer

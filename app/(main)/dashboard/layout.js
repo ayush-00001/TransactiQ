@@ -1,6 +1,6 @@
-import DashboardPage from "./page";
 import { BarLoader } from "react-spinners";
 import { Suspense } from "react";
+import DashboardPage from "./page";
 
 export default function Layout() {
   return (
@@ -13,7 +13,7 @@ export default function Layout() {
       <Suspense
         fallback={<BarLoader className="mt-4" width={"100%"} color="#9333ea" />}
       >
-        <DashboardPage />
+        <DashboardPage/>
       </Suspense>
     </div>
   );
